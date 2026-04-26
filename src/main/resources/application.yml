@@ -1,0 +1,128 @@
+#server:
+#  port: 8889
+#  servlet:
+#    context-path: /public
+#  tomcat:
+#    max-http-header-size: 10240000
+#    max-http-post-size: 10240000
+
+#  # session 配置
+#  session:
+#    # todo 取消注释开启分布式 session（须先配置 Redis）
+#    # store-type: redis
+#    # 30 天过期
+#    timeout: 2592000
+#spring:
+#  datasource:
+#    dynamic:
+#      primary: master
+#      strict: false
+#      datasource:
+#        master:
+#          url: jdbc:mysql://10.255.101.169:3306/metersphere?autoReconnect=false&useUnicode=true&characterEncoding=UTF-8&characterSetResults=UTF-8&zeroDateTimeBehavior=convertToNull&useSSL=false
+#          username: root
+#          password: cbf123456.
+#          driver-class-name: com.mysql.cj.jdbc.Driver
+#        myDb:
+#          url: jdbc:mysql://10.255.101.169:3306/my_db?autoReconnect=false&useUnicode=true&characterEncoding=UTF-8&characterSetResults=UTF-8&zeroDateTimeBehavior=convertToNull&useSSL=false
+#          username: root
+#          password: cbf123456.
+#          driver-class-name: com.mysql.cj.jdbc.Driver
+#        assess:
+#          driver-class-name: com.mysql.cj.jdbc.Driver
+#          url: jdbc:mysql://10.255.100.226:3306/ioscar_assesssystem_assess?characterEncoding=UTF-8&zeroDateTimeBehavior=convertToNull&autoReconnect=true&failOverReadOnly=false&allowMultiQueries=true&useSSL=false
+#          username: ioscarqa
+#          password: Ioscarqa123!@#
+#        # customer_cbc:
+#        #   driver-class-name: com.mysql.cj.jdbc.Driver
+#        #   url: jdbc:mysql://10.60.250.3:3306/ioscar_customersystem_customerbasic?characterEncoding=UTF-8&zeroDateTimeBehavior=convertToNull&rewriteBatchedStatements=true&allowMultiQueries=true
+#        #   username: ioscarqa
+#        #   password: Ioscarqa123!@#
+#        # customer_cbe:
+#        #   driver-class-name: com.mysql.cj.jdbc.Driver
+#        #   url: jdbc:mysql://rr-2ze65l7biu86w277v.mysql.rds.aliyuncs.com:3306/ioscar_customersystem_customerbasic?characterEncoding=UTF-8&zeroDateTimeBehavior=convertToNull&rewriteBatchedStatements=true&allowMultiQueries=true
+#        #   username: ioscarqa
+#        #   password: Ioscarqa123!@#
+#        # customer_ant:
+#        #   driver-class-name: com.mysql.cj.jdbc.Driver
+#        #   url: jdbc:mysql://rr-2zertl8owqk5pq9vf.mysql.rds.aliyuncs.com:3306/ioscar_customersystem_customerbasic?characterEncoding=UTF-8&zeroDateTimeBehavior=convertToNull&rewriteBatchedStatements=true&allowMultiQueries=true
+#        #   username: readonly
+#        #   password: Readonly!@#
+#        # cbf_user:
+#        #   driver-class-name: com.mysql.cj.jdbc.Driver
+#        #   url: jdbc:mysql://10.60.250.3:3306/cbf_user?characterEncoding=UTF-8&zeroDateTimeBehavior=convertToNull&rewriteBatchedStatements=true&allowMultiQueries=true
+#        #   username: ioscarqa
+#        #   password: Ioscarqa123!@#
+#        # v3:
+#        #   driver-class-name: com.mysql.cj.jdbc.Driver
+#        #   url: jdbc:mysql://10.255.100.227:3307/OscarSystem.Service.Db2?characterEncoding=UTF-8&zeroDateTimeBehavior=convertToNull
+#        #   username: ioscarqa
+#        #   password: Ioscarqa123!@#
+#mvc:
+#  pathmatch:
+#    matching-strategy: ant_path_matcher
+#  cloud:
+#    compatibility-verifier:
+#      enabled: false
+#elasticsearch:
+#  uris: http://localhost:9200
+#  username: root
+#  password: 123456
+#
+#redis:
+#  database: 0
+#  host: test-redis.icbf.plus
+#  port: 6379
+#  password: cbf123456.
+#  timeout: 10s
+#  jedis:
+#    pool:
+#      min-idle: 0
+#      max-idle: 8
+#      max-active: 8
+#      max-wait: -1ms
+#  servlet:
+#    multipart:
+#      max-file-size: 10MB
+#  elasticsearch:
+#    uris: http://localhost:9200
+#    username: root
+#    password: 123456
+#cos:
+#  client:
+#    accessKey: xxx
+#    secretKey: xxx
+#    region: xxx
+#    bucket: xxx
+#mybatis-plus:
+#  global-config:
+#    banner: false
+#  mapper-locations:
+#    - classpath*:mapper/**/*.xml
+#  configuration:
+#    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+#    call-setters-on-nulls: true
+#wx:
+#  mp:
+#    token: xxx
+#    aesKey: xxx
+#    appId: xxx
+#    secret: xxx
+#    config-storage:
+#      http-client-type: HttpClient
+#      key-prefix: wx
+#      type: Memory
+#  open:
+#    appId: xxx
+#    appSecret: xxx
+#knife4j:
+#  enable: true
+#  openapi:
+#    title: "接口文档"
+#    version: 1.0
+#    group:
+#      default:
+#        api-rule: package
+#        api-rule-resources:
+#          - com.cbf.controller
+#

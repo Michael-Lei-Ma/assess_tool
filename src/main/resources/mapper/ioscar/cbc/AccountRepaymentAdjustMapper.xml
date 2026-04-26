@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.cbf.assess.mapper.ioscar.cbc.AccountRepaymentAdjustCBCMapper">
+
+    <!--业务库CBC 信控员 还款调整分值明细-->
+    <select id="getCBCNormalAdjustScoreDetail" resultType="com.cbf.assess.dto.ioscar.BusinessScoreDto">
+        select
+        arr.user_id,
+        sum(arar.total_score * arr.user_repay_rate) as sumAdjustSum,
+        sum( arar.total_score) as totalScore
+        from
+        account_repayment_adjust_record arar
+        LEFT JOIN account_repayment ar ON ar.id = arar.repayment_id
+        LEFT JOIN account_repayment_result arr ON arr.repayment_id = ar.id
+        LEFT JOIN account_category ac ON ac.account_id = ar.account_id
+        where
+        arar.adjust_to_year = #{year}
+        and arar.adjust_to_month = #{month}
+        and ar.givend = 0
+        and ar.credit_adjustment = 0
+        and arar.deleted = '0'
+        and ar.deleted = '0'
+        <if test="userIds!=null and userIds.size>0" >
+            AND arr.user_id IN
+            <foreach collection="userIds" item="item" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+        and arar.adjust_type = 1
+        and arar.adjust_reason_type_name NOT IN ('A款')
+        group by
+        arr.user_id;
+    </select>
+
+    <!--业务库CBC还款调整数-->
+    <select id="getCBCNormalAdjustCount" resultType="java.lang.Integer">
+        select
+          COUNT(1)
+        from
+        account_repayment_adjust_record arar
+        LEFT JOIN account_repayment ar ON ar.id = arar.repayment_id
+        LEFT JOIN account_category ac ON ac.account_id = ar.account_id
+        WHERE
+        arar.adjust_to_year = #{year}
+        and arar.adjust_to_month = #{month}
+        and arar.deleted = '0'
+        and ar.deleted = '0'
+    </select>
+
+    <!--业务库CBC还款调整分值-->
+    <select id="getCBCNormalAdjustTotalScore" resultType="java.math.BigDecimal">
+        select
+        sum(  arar.total_score ) as totalScore
+        from
+        account_repayment_adjust_record arar
+        WHERE
+        arar.adjust_to_year = #{year}
+        and arar.adjust_to_month = #{month}
+        and arar.deleted = '0'
+    </select>
+    <!--CBC业务库调整分值明细 不分组-->
+    <select id="getNormalRepaymentAdjustDetailsByGroupIds" resultType="com.cbf.assess.dto.ioscar.AccountRepaymentAdjustUserScore">
+        select
+        a.id,e.user_id,e.user_name,e.group_id,e.group_name,e.unit_id,e.unit_name,
+        d.internal_assess_type,
+        f.customer_name,
+        f.province_name,
+        d.account_age,
+        f.service_name,
+        d.product_type,
+        f.entrust_date,
+        c.repay_remark,
+        (a.fee_rate * a.adjust_amount + a.adjust_score)  as adjustScore
+        from
+        account_repayment_adjust_record a
+        join account_repayment c on a.repayment_id = c.Id
+        join account_repayment_result e on c.Id = e.repayment_id
+        join account_category d on c.account_id = d.account_id
+        join account f on f.id = c.account_id
+        where
+        a.adjust_to_year=#{year} and a.adjust_to_month=#{month}
+        and a.adjust_reason_type_id!=8
+        and d.customer_hand not in('A1','A1_v','A1n')
+        and a.adjust_type in (1,2,3)
+        and c.givend = 0
+        and c.credit_adjustment = 0
+        and a.deleted=0
+        and c.deleted=0
+        <if test="groupIds!=null and groupIds.size>0" >
+            AND e.group_id IN
+            <foreach collection="groupIds" item="item" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+        <if test="userIds!=null and userIds.size>0" >
+            AND e.user_id NOT IN
+            <foreach collection="userIds" item="item" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+    </select>
+
+    <!--CBC业务库调整分值明细 不分组-->
+    <select id="getNormalRepaymentAdjustDetails" resultType="com.cbf.assess.dto.ioscar.AccountRepaymentAdjustUserScore">
+        select
+        a.id,e.user_id,e.user_name,e.group_id,e.group_name,e.unit_id,e.unit_name,
+        d.internal_assess_type,
+        f.customer_name,
+        f.province_name,
+        d.account_age,
+        f.service_name,
+        d.product_type,
+        f.entrust_date,
+        c.repay_remark,(a.fee_rate * a.adjust_amount + a.adjust_score) * e.user_repay_rate  as adjustScore
+        from
+        account_repayment_adjust_record a
+        join account_repayment c on a.repayment_id = c.Id
+        join account_repayment_result e on c.Id = e.repayment_id
+        join account_category d on c.account_id = d.account_id
+        join account f on f.id = c.account_id
+        where
+        a.adjust_to_year=#{year} and a.adjust_to_month=#{month}
+        and a.adjust_reason_type_id!=8
+        and a.adjust_type = 1
+        and c.givend = 0
+        and c.credit_adjustment = 0
+        and a.deleted=0
+        and c.deleted=0
+        <if test="userIds!=null and userIds.size>0" >
+            AND e.user_id IN
+            <foreach collection="userIds" item="item" open="(" separator="," close=")">
+                #{item}
+            </foreach>
+        </if>
+    </select>
+
+    <!--业务库CBC还款调整分值明细 经理-->
+    <select id="getCBCUserManagerAdjustScoreDetail" resultType="com.cbf.assess.dto.ioscar.V3UserManagerAdjustScoreDto">
+        select
+        a.id,e.user_id,e.user_name,e.group_id,e.group_name,e.unit_id,e.unit_name,
+        d.internal_assess_type,
+        f.customer_name,
+        f.province_name,
+        d.account_age,
+        f.service_name,
+        d.product_type,
+        f.entrust_date,
+        c.repay_remark,
+        c.created_time as addTime,
+        e.group_id as groupId,
+        e.group_name groupName,
+        d.internal_assess_type as internal_assess_type,
+        DATE_FORMAT(c.created_time,'%Y-%m') yearMonth,
+        a.total_score   as totalScore,
+        a.total_score as adjustTotalScore
+        from
+        account_repayment_adjust_record a
+        join account_repayment c on a.repayment_id = c.Id
+        join account_repayment_result e on c.Id = e.repayment_id
+        join account_category d on c.account_id = d.account_id
+        join account f on f.id = c.account_id
+        where
+        a.adjust_to_year=#{year}
+        and a.adjust_to_month=#{month}
+        and a.adjust_type in (1,2,3)
+        and a.adjust_reason_type_id!=8
+        and c.givend = 0
+        and c.credit_adjustment = 0
+        and a.deleted=0
+        and c.deleted=0;
+    </select>
+
+</mapper>
